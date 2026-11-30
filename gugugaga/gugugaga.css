@@ -1,0 +1,1778 @@
+/* ============================================================================
+ * GUGUGAGA · OBSIDIAN PIXEL DECK — MULTI-AGENT WORKSPACE THEME & LAYOUT MOD
+ * Target: Orca 1.4.x (Desktop / Web Renderer)
+ * Surfaces: #07090d (Deep Abyss) / #0b0e14 (Obsidian Panel) / #10141c (Card)
+ * Accents:  #38bdf8 (Arctic Ice Blue) / #f59e0b (Amber Alert) / #10b981 (Done)
+ * ============================================================================ */
+
+:root,
+.dark,
+html.native-shell,
+[data-native-chat-scheme='dark'] {
+  --gugu-bg-0: #07090d;
+  --gugu-bg-1: #0b0e14;
+  --gugu-bg-2: #10141c;
+  --gugu-bg-3: #161c28;
+  --gugu-ice: #38bdf8;
+  --gugu-ice-bright: #7dd3fc;
+  --gugu-ice-dim: rgba(56, 189, 248, 0.22);
+  --gugu-ice-glow: rgba(56, 189, 248, 0.14);
+  --gugu-amber: #f59e0b;
+  --gugu-amber-dim: rgba(245, 158, 11, 0.25);
+  --gugu-emerald: #10b981;
+  --gugu-emerald-dim: rgba(16, 185, 129, 0.24);
+  --gugu-rose: #f43f5e;
+  --gugu-violet: #a78bfa;
+  --gugu-cyan: #22d3ee;
+  --gugu-orange: #fb923c;
+  --gugu-text: #e2e8f0;
+  --gugu-text-muted: #7e8da4;
+  --gugu-text-faint: #4b5669;
+  --gugu-border: #1b2434;
+  --gugu-border-strong: #2b3b54;
+  --gugu-font-mono: 'JetBrains Mono', 'Cascadia Mono', 'Consolas', 'Courier New', monospace;
+
+  /* Override Orca semantic tokens */
+  --background: #07090d !important;
+  --editor-surface: #07090d !important;
+  --foreground: #e2e8f0 !important;
+  --card: #0b0e14 !important;
+  --card-foreground: #e2e8f0 !important;
+  --popover: #0b0e14 !important;
+  --popover-foreground: #e2e8f0 !important;
+  --floating-surface: rgba(7, 9, 13, 0.94) !important;
+  --dialog-surface: rgba(11, 14, 20, 0.98) !important;
+  --primary: #38bdf8 !important;
+  --primary-foreground: #07090d !important;
+  --secondary: #10141c !important;
+  --secondary-foreground: #e2e8f0 !important;
+  --muted: #10141c !important;
+  --muted-foreground: #7e8da4 !important;
+  --accent: #161f2e !important;
+  --accent-foreground: #7dd3fc !important;
+  --border: #1b2434 !important;
+  --input: #1e293b !important;
+  --ring: #38bdf8 !important;
+  --worktree-sidebar: #0b0e14 !important;
+  --worktree-sidebar-foreground: #e2e8f0 !important;
+  --worktree-sidebar-accent: #121926 !important;
+  --worktree-sidebar-accent-foreground: #7dd3fc !important;
+  --worktree-sidebar-border: #1b2434 !important;
+  --worktree-sidebar-ring: #38bdf8 !important;
+  --sidebar: #0b0e14 !important;
+  --sidebar-foreground: #e2e8f0 !important;
+  --sidebar-primary: #38bdf8 !important;
+  --sidebar-primary-foreground: #07090d !important;
+  --sidebar-accent: #121926 !important;
+  --sidebar-accent-foreground: #7dd3fc !important;
+  --sidebar-border: #1b2434 !important;
+  --sidebar-ring: #38bdf8 !important;
+  --terminal-pane-locate: #38bdf8 !important;
+  --split-divider: #1b2434 !important;
+  --split-divider-hover: #38bdf8 !important;
+  --orca-pane-title-height: 28px !important;
+}
+
+/* Zero-radius pixel geometry across the shell */
+body,
+#root,
+[data-sidebar-content-shell],
+[data-worktree-card-surface],
+[data-radix-menu-content],
+.pane,
+.xterm-container,
+button,
+input,
+textarea,
+[role="dialog"],
+[role="menu"],
+[role="listbox"] {
+  border-radius: 0px !important;
+}
+
+body {
+  background-color: var(--gugu-bg-0) !important;
+  color: var(--gugu-text) !important;
+  font-feature-settings: "zero" 1, "ss01" 1;
+}
+
+/* Pixelated rendering for all GUGUGAGA sprites */
+.gugu-pixel-img {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* ============================================================================
+ * 00. OBSIDIAN WORKSPACE & ARCTIC PIXEL CHROME
+ * ============================================================================ */
+[data-sidebar-content-shell] {
+  background: linear-gradient(180deg, #0b0e14 0%, #080b10 100%) !important;
+  border-right: 1px solid #1e2d42 !important;
+  box-shadow: inset -1px 0 0 rgba(56, 189, 248, 0.08);
+  transition: width 0.14s cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* Worktree cards in top SPACES tree styled like igloo-lit outline tree */
+[data-worktree-card-surface] {
+  background: #0d121a !important;
+  border: 1px solid #1b2638 !important;
+  margin: 2px 4px !important;
+  position: relative;
+  transition: border-color 0.12s ease, background-color 0.12s ease !important;
+}
+
+[data-worktree-card-surface]:hover {
+  border-color: rgba(56, 189, 248, 0.5) !important;
+  background: #111824 !important;
+}
+
+[data-worktree-card-surface][data-worktree-card-active="primary"],
+[data-worktree-card-surface][data-selected="true"] {
+  background: linear-gradient(90deg, rgba(56, 189, 248, 0.14) 0%, rgba(16, 22, 34, 0.95) 100%) !important;
+  border: 1px solid #38bdf8 !important;
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.16), inset 2px 0 0 #38bdf8 !important;
+}
+
+/* 2x2 Pixel Corner Studs on active worktree card */
+[data-worktree-card-surface][data-worktree-card-active="primary"]::before,
+[data-worktree-card-surface][data-worktree-card-active="primary"]::after {
+  content: "";
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  background: #7dd3fc;
+  pointer-events: none;
+}
+[data-worktree-card-surface][data-worktree-card-active="primary"]::before {
+  top: -1px;
+  left: -1px;
+}
+[data-worktree-card-surface][data-worktree-card-active="primary"]::after {
+  bottom: -1px;
+  right: -1px;
+}
+
+/* ============================================================================
+ * 01 & 02. PARTY SHOWCASE CARDS + 4-TIER ADAPTIVE SIDEBAR SHRINK
+ * Tiers: 320px (full) -> 196px (compact) -> 140px (narrow) -> 64px (rail)
+ * ============================================================================ */
+/* Compact top nav items in left sidebar so Projects & Party cards never collide on short screens */
+@media (max-height: 860px) {
+  [data-sidebar-content-shell] [data-sidebar-bots-split] {
+    display: none !important;
+  }
+  .gugu-card-frame {
+    padding: 10px 6px 4px 6px !important;
+    min-height: 54px !important;
+  }
+  .gugu-portrait-wrap {
+    width: 42px !important;
+    height: 46px !important;
+  }
+  .gugu-portrait-img {
+    width: 40px !important;
+    height: 44px !important;
+  }
+  .gugu-penguin-sprite-wrap {
+    width: 30px !important;
+    height: 36px !important;
+  }
+  .gugu-penguin-sprite {
+    width: 28px !important;
+    height: 34px !important;
+  }
+  .gugu-party-list {
+    gap: 6px !important;
+  }
+}
+
+[data-sidebar-bots-split] {
+  overflow: hidden !important;
+  flex-shrink: 0 !important;
+}
+
+/* Give projects list guaranteed minimum breathing room so it is never covered */
+[data-sidebar-projects-list] {
+  min-height: 96px !important;
+  flex: 1 1 38% !important;
+  overflow-y: auto !important;
+}
+
+.gugu-party-dock {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid #1e2d42;
+  background: #080b10;
+  padding: 5px 6px 6px 6px;
+  gap: 5px;
+  flex: 1 1 52%;
+  max-height: 56%;
+  min-height: 120px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  position: relative;
+}
+
+.gugu-party-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2px 4px 5px 4px;
+  font-family: var(--gugu-font-mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: #94a3b8;
+  border-bottom: 1px solid #151e2c;
+}
+
+.gugu-party-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 700;
+  color: #cbd5e1;
+}
+
+.gugu-party-count {
+  color: #38bdf8;
+  font-weight: 600;
+  background: rgba(56, 189, 248, 0.1);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  padding: 0 4px;
+  font-size: 10px;
+}
+
+.gugu-tier-pills {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.gugu-tier-btn {
+  font-family: var(--gugu-font-mono);
+  font-size: 9px;
+  line-height: 1;
+  padding: 2px 4px;
+  background: #0f1520;
+  color: #64748b;
+  border: 1px solid #1e293b;
+  cursor: pointer;
+  transition: all 0.1s ease;
+}
+
+.gugu-tier-btn:hover,
+.gugu-tier-btn.is-active {
+  color: #38bdf8;
+  border-color: #38bdf8;
+  background: rgba(56, 189, 248, 0.14);
+}
+
+.gugu-party-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding-top: 4px;
+}
+
+/* Individual Party Member Row: Left Penguin Slot + Right Card Frame */
+.gugu-party-item {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr);
+  align-items: stretch;
+  gap: 5px;
+  cursor: pointer;
+  position: relative;
+  user-select: none;
+}
+
+/* Left Penguin Pedestal */
+.gugu-penguin-slot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding-bottom: 2px;
+  position: relative;
+}
+
+.gugu-penguin-sprite-wrap {
+  width: 36px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.gugu-penguin-sprite {
+  width: 32px;
+  height: 42px;
+  object-fit: contain;
+}
+
+.gugu-party-item[data-state="working"] .gugu-penguin-sprite {
+  animation: gugu-penguin-type 0.8s steps(2, end) infinite;
+}
+
+.gugu-party-item[data-state="needs-you"] .gugu-penguin-sprite {
+  animation: gugu-penguin-alert 1s ease-in-out infinite;
+}
+
+@keyframes gugu-penguin-type {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-1px); }
+}
+
+@keyframes gugu-penguin-alert {
+  0%, 100% { transform: translateY(0px) scale(1); filter: drop-shadow(0 0 4px rgba(245, 158, 11, 0.5)); }
+  50% { transform: translateY(-2px) scale(1.03); filter: drop-shadow(0 0 8px rgba(245, 158, 11, 0.85)); }
+}
+
+/* Stepped connector line under penguin */
+.gugu-penguin-pedestal {
+  width: 100%;
+  border-top: 2px solid var(--cli-accent, #38bdf8);
+  padding-top: 2px;
+  text-align: center;
+  font-family: var(--gugu-font-mono);
+  font-size: 9.5px;
+  font-weight: 600;
+  color: #94a3b8;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  position: relative;
+}
+
+.gugu-penguin-pedestal::after {
+  content: "";
+  position: absolute;
+  right: -5px;
+  top: -2px;
+  width: 5px;
+  height: 10px;
+  border-right: 1.5px solid var(--cli-accent, #38bdf8);
+  border-bottom: 1.5px solid var(--cli-accent, #38bdf8);
+}
+
+/* Main Showcase Card Box */
+.gugu-card-frame {
+  position: relative;
+  background: linear-gradient(135deg, #0e131d 0%, #0a0e16 100%);
+  border: 1px solid var(--cli-border, #26354d);
+  padding: 13px 8px 6px 8px;
+  min-height: 66px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  overflow: visible;
+}
+
+.gugu-party-item:hover .gugu-card-frame,
+.gugu-party-item.is-selected .gugu-card-frame {
+  border-color: var(--cli-accent, #38bdf8);
+  box-shadow: 0 0 14px var(--cli-glow, rgba(56, 189, 248, 0.18)), inset 0 0 10px var(--cli-glow, rgba(56, 189, 248, 0.08));
+}
+
+/* 2x2 Pixel Focus Studs on Showcase Card */
+.gugu-card-frame::before,
+.gugu-card-frame::after {
+  content: "";
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  background: var(--cli-accent, #38bdf8);
+  pointer-events: none;
+}
+.gugu-card-frame::before {
+  top: -1px;
+  left: -1px;
+}
+.gugu-card-frame::after {
+  bottom: -1px;
+  right: -1px;
+}
+
+/* Top Overlapping CLI Badge Plate */
+.gugu-cli-plate {
+  position: absolute;
+  top: -8px;
+  left: 6px;
+  height: 16px;
+  padding: 0 6px;
+  background: #0b0f17;
+  border: 1px solid var(--cli-accent, #38bdf8);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--gugu-font-mono);
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  color: var(--cli-text, #e2e8f0);
+  z-index: 3;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.6);
+}
+
+.gugu-cli-dot {
+  width: 6px;
+  height: 6px;
+  background: var(--cli-accent, #38bdf8);
+  display: inline-block;
+  box-shadow: 0 0 5px var(--cli-accent, #38bdf8);
+}
+
+/* Top-Right Status Pill (WORKING / NEEDS YOU / DONE / IDLE) */
+.gugu-status-pill {
+  position: absolute;
+  top: -8px;
+  right: 6px;
+  height: 16px;
+  padding: 0 6px;
+  background: #0b0f17;
+  border: 1px solid #2b3b54;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--gugu-font-mono);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  z-index: 3;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.6);
+}
+
+.gugu-status-pill[data-status="working"] {
+  border-color: #38bdf8;
+  color: #e0f2fe;
+  background: #0c1928;
+}
+
+.gugu-status-pill[data-status="needs-you"] {
+  border-color: #f59e0b;
+  color: #fef3c7;
+  background: #231707;
+  animation: gugu-pill-pulse 1.4s ease-in-out infinite;
+}
+
+.gugu-status-pill[data-status="done"] {
+  border-color: #10b981;
+  color: #a7f3d0;
+  background: #071f18;
+}
+
+.gugu-status-pill[data-status="idle"] {
+  border-color: #263244;
+  color: #64748b;
+  background: #0b0e14;
+}
+
+@keyframes gugu-pill-pulse {
+  0%, 100% { box-shadow: 0 0 0 rgba(245, 158, 11, 0); }
+  50% { box-shadow: 0 0 8px rgba(245, 158, 11, 0.45); }
+}
+
+.gugu-status-bars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 1.5px;
+  height: 8px;
+}
+
+.gugu-status-bars span {
+  width: 2px;
+  background: currentColor;
+}
+.gugu-status-bars span:nth-child(1) { height: 3px; animation: gugu-bar-bounce 0.9s infinite 0s; }
+.gugu-status-bars span:nth-child(2) { height: 6px; animation: gugu-bar-bounce 0.9s infinite 0.2s; }
+.gugu-status-bars span:nth-child(3) { height: 8px; animation: gugu-bar-bounce 0.9s infinite 0.4s; }
+
+@keyframes gugu-bar-bounce {
+  0%, 100% { opacity: 0.45; transform: scaleY(0.7); }
+  50% { opacity: 1; transform: scaleY(1); }
+}
+
+/* Middle Model Banner & Effort Dots */
+.gugu-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding-right: 50px;
+  z-index: 2;
+}
+
+.gugu-model-strip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: linear-gradient(90deg, var(--cli-strip, rgba(56, 189, 248, 0.16)) 0%, rgba(15, 23, 42, 0.2) 100%);
+  border-left: 2px solid var(--cli-accent, #38bdf8);
+  padding: 2px 6px;
+  font-family: var(--gugu-font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #f1f5f9;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.gugu-effort-row {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--gugu-font-mono);
+  font-size: 9.5px;
+  color: #7e8da4;
+  padding-left: 2px;
+}
+
+.gugu-effort-dots {
+  letter-spacing: 1px;
+  color: var(--cli-accent, #38bdf8);
+  font-size: 10px;
+}
+
+/* Bottom Branch Pill */
+.gugu-branch-plate {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: #080b11;
+  border: 1px solid #1e293b;
+  padding: 1px 6px;
+  font-family: var(--gugu-font-mono);
+  font-size: 9.5px;
+  color: #94a3b8;
+  max-width: calc(100% - 46px);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-top: 2px;
+}
+
+/* Right Pixel Model Portrait */
+.gugu-portrait-wrap {
+  position: absolute;
+  right: 2px;
+  bottom: 0px;
+  width: 50px;
+  height: 56px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.gugu-portrait-img {
+  width: 48px;
+  height: 54px;
+  object-fit: contain;
+  object-position: bottom right;
+  transition: opacity 0.2s ease, filter 0.2s ease, transform 0.2s ease;
+}
+
+.gugu-party-item[data-state="idle"] .gugu-portrait-img {
+  opacity: 0.42;
+  filter: saturate(0.35) brightness(0.8);
+}
+
+.gugu-party-item:hover .gugu-portrait-img {
+  opacity: 1 !important;
+  filter: saturate(1.08) brightness(1.05) !important;
+  transform: translateY(-1px);
+}
+
+/* CLI Color Themes (10 CLI Skins) */
+.gugu-party-item[data-cli="claude"] {
+  --cli-accent: #ea580c;
+  --cli-border: #7c2d12;
+  --cli-glow: rgba(234, 88, 12, 0.22);
+  --cli-strip: rgba(234, 88, 12, 0.22);
+  --cli-text: #fed7aa;
+}
+.gugu-party-item[data-cli="codex"] {
+  --cli-accent: #f59e0b;
+  --cli-border: #78350f;
+  --cli-glow: rgba(245, 158, 11, 0.22);
+  --cli-strip: rgba(16, 185, 129, 0.18);
+  --cli-text: #fde68a;
+}
+.gugu-party-item[data-cli="opencode"] {
+  --cli-accent: #a855f7;
+  --cli-border: #4c1d95;
+  --cli-glow: rgba(168, 85, 247, 0.2);
+  --cli-strip: rgba(244, 63, 94, 0.18);
+  --cli-text: #e9d5ff;
+}
+.gugu-party-item[data-cli="gemini"] {
+  --cli-accent: #818cf8;
+  --cli-border: #312e81;
+  --cli-glow: rgba(129, 140, 248, 0.22);
+  --cli-strip: rgba(129, 140, 248, 0.2);
+  --cli-text: #e0e7ff;
+}
+.gugu-party-item[data-cli="qwen"] {
+  --cli-accent: #38bdf8;
+  --cli-border: #0369a1;
+  --cli-glow: rgba(56, 189, 248, 0.26);
+  --cli-strip: rgba(56, 189, 248, 0.24);
+  --cli-text: #bae6fd;
+}
+.gugu-party-item[data-cli="kimi"] {
+  --cli-accent: #94a3b8;
+  --cli-border: #334155;
+  --cli-glow: rgba(148, 163, 184, 0.16);
+  --cli-strip: rgba(148, 163, 184, 0.16);
+  --cli-text: #e2e8f0;
+}
+.gugu-party-item[data-cli="agy"] {
+  --cli-accent: #22d3ee;
+  --cli-border: #155e75;
+  --cli-glow: rgba(34, 211, 238, 0.22);
+  --cli-strip: rgba(129, 140, 248, 0.22);
+  --cli-text: #a5f3fc;
+}
+.gugu-party-item[data-cli="pi"],
+.gugu-party-item[data-cli="deepseek"] {
+  --cli-accent: #0ea5e9;
+  --cli-border: #075985;
+  --cli-glow: rgba(14, 165, 233, 0.24);
+  --cli-strip: rgba(14, 165, 233, 0.22);
+  --cli-text: #bae6fd;
+}
+.gugu-party-item[data-cli="hermes"] {
+  --cli-accent: #10b981;
+  --cli-border: #065f46;
+  --cli-glow: rgba(16, 185, 129, 0.22);
+  --cli-strip: rgba(16, 185, 129, 0.2);
+  --cli-text: #a7f3d0;
+}
+
+/* ============================================================================
+ * 02. 4-TIER ADAPTIVE SIDEBAR SHRINK RULES (320px / 196px / 140px / 64px)
+ * ============================================================================ */
+/* Tier 2: <= 240px (196PX COMPACT LAYOUT - hides right portrait, keeps penguin + model) */
+[data-sidebar-content-shell][data-gugu-tier="196"] .gugu-portrait-wrap {
+  display: none !important;
+}
+[data-sidebar-content-shell][data-gugu-tier="196"] .gugu-card-body {
+  padding-right: 4px !important;
+}
+[data-sidebar-content-shell][data-gugu-tier="196"] .gugu-branch-plate {
+  max-width: 100% !important;
+}
+[data-sidebar-content-shell][data-gugu-tier="196"] .gugu-status-pill .gugu-status-label {
+  display: none !important;
+}
+[data-sidebar-content-shell][data-gugu-tier="196"] .gugu-cli-plate .gugu-cli-name {
+  max-width: 42px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Tier 3 & 4: <= 155px (140PX / 64PX RAIL - pure vertical penguin rail) */
+[data-sidebar-content-shell][data-gugu-tier="140"] .gugu-card-frame,
+[data-sidebar-content-shell][data-gugu-tier="64"] .gugu-card-frame,
+[data-sidebar-content-shell][data-gugu-tier="64"] .gugu-party-header .gugu-tier-pills,
+[data-sidebar-content-shell][data-gugu-tier="64"] [data-sidebar-projects-list] [data-worktree-card-meta-row] {
+  display: none !important;
+}
+[data-sidebar-content-shell][data-gugu-tier="140"] .gugu-party-item,
+[data-sidebar-content-shell][data-gugu-tier="64"] .gugu-party-item {
+  grid-template-columns: 1fr !important;
+  justify-items: center;
+}
+[data-sidebar-content-shell][data-gugu-tier="140"] .gugu-penguin-slot,
+[data-sidebar-content-shell][data-gugu-tier="64"] .gugu-penguin-slot {
+  width: 44px;
+  padding: 4px 2px;
+  background: #0d131d;
+  border: 1px solid var(--cli-border, #1e293b);
+}
+[data-sidebar-content-shell][data-gugu-tier="140"] .gugu-penguin-pedestal::after,
+[data-sidebar-content-shell][data-gugu-tier="64"] .gugu-penguin-pedestal::after {
+  display: none !important;
+}
+
+/* ============================================================================
+ * 03. 28PX SPLIT PANE DECK (GUGUGAGA-PANE)
+ * - 2px CLI / Pulsing Blocked Top Bar + 2x2 Focus Studs
+ * - Terminal Address Tag (t125) · Branch · Scroll Chip
+ * - 2x3 Pixel Movable Grip · Hover Split / Zoom / Close
+ * ============================================================================ */
+.pane {
+  border: 1px solid #1a2434 !important;
+  background: #07090d !important;
+  position: relative !important;
+  padding-top: 28px !important;
+  box-sizing: border-box !important;
+}
+
+.xterm,
+.xterm-viewport,
+.xterm-screen {
+  background-color: #07090d !important;
+}
+
+/* Style top workspace tab strip to match GUGUGAGA pixel tab with avatar & WORKING pill */
+[role="tab"] {
+  border-radius: 0px !important;
+  font-family: var(--gugu-font-mono) !important;
+}
+[role="tab"][aria-selected="true"] {
+  background: linear-gradient(180deg, rgba(56, 189, 248, 0.16) 0%, #0b0f17 100%) !important;
+  border-top: 2px solid #38bdf8 !important;
+  border-left: 1px solid rgba(56, 189, 248, 0.45) !important;
+  border-right: 1px solid rgba(56, 189, 248, 0.45) !important;
+  color: #f8fafc !important;
+}
+
+.pane:focus-within {
+  border-color: #38bdf8 !important;
+  box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.28), inset 0 0 16px rgba(56, 189, 248, 0.05) !important;
+}
+
+/* 2x2 Focus Studs on focused terminal pane */
+.pane:focus-within::before,
+.pane:focus-within::after {
+  content: "";
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: #38bdf8;
+  z-index: 35;
+  pointer-events: none;
+}
+.pane:focus-within::before {
+  top: -1px;
+  left: -1px;
+}
+.pane:focus-within::after {
+  bottom: -1px;
+  right: -1px;
+}
+
+/* Custom 28px GUGUGAGA Split-Pane Header Deck */
+.gugu-pane-deck {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 28px;
+  background: linear-gradient(180deg, #0f1521 0%, #0b0f17 100%);
+  border-bottom: 1px solid #1d283a;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 8px;
+  font-family: var(--gugu-font-mono);
+  font-size: 11px;
+  color: #cbd5e1;
+  z-index: 25;
+  user-select: none;
+}
+
+/* 2px Pulsing Top Bar inside 28px Pane Deck */
+.gugu-pane-topbar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #38bdf8 0%, #0284c7 50%, #38bdf8 100%);
+  background-size: 200% 100%;
+  animation: gugu-topbar-scan 3s linear infinite;
+}
+
+.pane:not(:focus-within) .gugu-pane-topbar {
+  background: #1e293b;
+  animation: none;
+}
+
+@keyframes gugu-topbar-scan {
+  0% { background-position: 0% 0%; }
+  100% { background-position: 200% 0%; }
+}
+
+.gugu-pane-left {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+
+/* 2x3 Pixel Movable Grip */
+.gugu-pixel-grip {
+  display: grid;
+  grid-template-columns: repeat(2, 2px);
+  grid-template-rows: repeat(3, 2px);
+  gap: 2px;
+  opacity: 0.55;
+  cursor: grab;
+}
+.gugu-pixel-grip span {
+  width: 2px;
+  height: 2px;
+  background: #7dd3fc;
+  display: block;
+}
+.gugu-pane-deck:hover .gugu-pixel-grip {
+  opacity: 1;
+}
+
+.gugu-pane-shell-name {
+  font-weight: 700;
+  color: #f1f5f9;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.gugu-pane-shell-prompt {
+  color: #38bdf8;
+  font-weight: 800;
+}
+
+/* Terminal Address Tag (t125) */
+.gugu-pane-addr {
+  font-size: 10px;
+  padding: 0 4px;
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  color: #7dd3fc;
+  font-weight: 600;
+}
+
+.gugu-pane-branch {
+  color: #64748b;
+  font-size: 10.5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.gugu-pane-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.gugu-pane-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  opacity: 0.25;
+  transition: opacity 0.12s ease;
+}
+
+.pane:hover .gugu-pane-actions,
+.pane:focus-within .gugu-pane-actions {
+  opacity: 1;
+}
+
+.gugu-pane-btn {
+  height: 18px;
+  padding: 0 5px;
+  background: #111826;
+  border: 1px solid #243247;
+  color: #94a3b8;
+  font-family: var(--gugu-font-mono);
+  font-size: 9.5px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gugu-pane-btn:hover {
+  color: #38bdf8;
+  border: 1px solid #38bdf8;
+  background: rgba(56, 189, 248, 0.14);
+}
+
+.gugu-pane-status-chip {
+  height: 18px;
+  padding: 0 6px;
+  background: rgba(56, 189, 248, 0.14);
+  border: 1px solid #38bdf8;
+  color: #bae6fd;
+  font-size: 9px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* ============================================================================
+ * 04. FILES · CHANGES · INBOX (GUGUGAGA-FILES RIGHT PANEL)
+ * ============================================================================ */
+.gugu-right-dock {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  width: 100%;
+  background: #080b10;
+  border-left: 1px solid #1e2d42;
+  font-family: var(--gugu-font-mono);
+  color: #cbd5e1;
+  overflow: hidden;
+  user-select: none;
+}
+
+.gugu-right-nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 8px;
+  background: #0b0f17;
+  border-bottom: 1px solid #1b2638;
+  flex-shrink: 0;
+}
+
+.gugu-right-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 22px;
+  padding: 0 8px;
+  font-family: var(--gugu-font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #64748b;
+  background: transparent;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: all 0.12s ease;
+}
+
+.gugu-right-tab:hover {
+  color: #cbd5e1;
+  background: #101724;
+}
+
+.gugu-right-tab.is-active {
+  color: #e0f2fe;
+  background: rgba(56, 189, 248, 0.14);
+  border: 1px solid #38bdf8;
+  box-shadow: inset 0 -2px 0 #38bdf8;
+}
+
+.gugu-right-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 5px 10px;
+  background: #0a0e16;
+  border-bottom: 1px solid #1b2638;
+  font-family: var(--gugu-font-mono);
+  font-size: 10px;
+  flex-shrink: 0;
+}
+
+.gugu-wrap-toggle {
+  padding: 1px 6px;
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid #38bdf8;
+  color: #7dd3fc;
+  font-family: var(--gugu-font-mono);
+  font-size: 9.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.gugu-wrap-toggle[data-wrapped="false"] {
+  background: #0f1520;
+  border-color: #263244;
+  color: #64748b;
+}
+
+.gugu-diff-stats {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--gugu-font-mono);
+  font-size: 10px;
+  font-weight: 700;
+}
+.gugu-diff-add { color: #10b981; }
+.gugu-diff-del { color: #f43f5e; }
+
+/* Changes file list */
+.gugu-changes-list {
+  flex: 1 1 48%;
+  min-height: 140px;
+  overflow-y: auto;
+  padding: 4px 0;
+  border-bottom: 1px solid #1b2638;
+}
+
+.gugu-change-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 3.5px 10px;
+  font-family: var(--gugu-font-mono);
+  font-size: 11px;
+  cursor: pointer;
+  border-left: 2px solid transparent;
+  transition: background 0.1s ease;
+}
+
+.gugu-change-row:hover {
+  background: #101724;
+}
+
+.gugu-change-row.is-selected {
+  background: linear-gradient(90deg, rgba(56, 189, 248, 0.18) 0%, rgba(16, 24, 38, 0.85) 100%);
+  border-left-color: #38bdf8;
+}
+
+.gugu-change-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.gugu-change-badge {
+  font-size: 10px;
+  font-weight: 800;
+  width: 12px;
+  text-align: center;
+  flex-shrink: 0;
+}
+.gugu-change-badge[data-kind="M"] { color: #f59e0b; }
+.gugu-change-badge[data-kind="A"] { color: #10b981; }
+.gugu-change-badge[data-kind="D"] { color: #f43f5e; }
+
+.gugu-change-path {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.gugu-change-dir {
+  color: #52627a;
+}
+.gugu-change-file {
+  color: #e2e8f0;
+  font-weight: 600;
+}
+
+.gugu-change-counts {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10px;
+  font-weight: 700;
+  flex-shrink: 0;
+  margin-left: 8px;
+}
+
+/* Inline Diff Viewer inside Right Sidebar */
+.gugu-inline-diff {
+  flex: 1 1 52%;
+  min-height: 160px;
+  display: flex;
+  flex-direction: column;
+  background: #06080c;
+  overflow: hidden;
+}
+
+.gugu-diff-hunk-bar {
+  padding: 3px 10px;
+  background: #0d131f;
+  border-bottom: 1px solid #162032;
+  color: #64748b;
+  font-size: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.gugu-diff-code-scroll {
+  flex: 1;
+  overflow: auto;
+  padding: 4px 0;
+  font-family: var(--gugu-font-mono);
+  font-size: 10.5px;
+  line-height: 1.5;
+}
+
+.gugu-diff-line {
+  display: grid;
+  grid-template-columns: 28px 16px minmax(0, 1fr);
+  padding: 1px 8px 1px 4px;
+}
+
+.gugu-diff-line[data-type="del"] {
+  background: rgba(244, 63, 94, 0.14);
+  color: #fecdd3;
+}
+
+.gugu-diff-line[data-type="add"] {
+  background: rgba(16, 185, 129, 0.14);
+  color: #a7f3d0;
+}
+
+.gugu-diff-line[data-type="ctx"] {
+  color: #94a3b8;
+}
+
+.gugu-diff-ln {
+  color: #475569;
+  text-align: right;
+  padding-right: 6px;
+  font-size: 9.5px;
+  user-select: none;
+}
+
+.gugu-diff-sign {
+  text-align: center;
+  font-weight: 700;
+  user-select: none;
+}
+
+.gugu-diff-text {
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+body[data-gugu-soft-wrap="false"] .gugu-diff-text {
+  white-space: pre !important;
+  word-break: normal !important;
+}
+
+/* Commit Bar at bottom of Changes panel */
+.gugu-commit-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px;
+  background: #0b0f17;
+  border-top: 1px solid #1b2638;
+  flex-shrink: 0;
+}
+
+.gugu-commit-input {
+  flex: 1;
+  height: 24px;
+  background: #07090d;
+  border: 1px solid #1e293b;
+  padding: 0 8px;
+  font-family: var(--gugu-font-mono);
+  font-size: 10.5px;
+  color: #e2e8f0;
+  outline: none;
+}
+.gugu-commit-input:focus {
+  border-color: #38bdf8;
+}
+
+.gugu-commit-btn {
+  height: 24px;
+  padding: 0 10px;
+  background: #111a29;
+  border: 1px solid #2b3b54;
+  color: #94a3b8;
+  font-family: var(--gugu-font-mono);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+}
+.gugu-commit-btn:hover {
+  color: #38bdf8;
+  border-color: #38bdf8;
+  background: rgba(56, 189, 248, 0.14);
+}
+
+/* Files tree view inside GUGUGAGA-FILES */
+.gugu-files-tree {
+  flex: 1;
+  overflow-y: auto;
+  padding: 6px 0;
+}
+
+.gugu-file-tree-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  font-family: var(--gugu-font-mono);
+  font-size: 11px;
+  color: #cbd5e1;
+  cursor: pointer;
+}
+.gugu-file-tree-row:hover {
+  background: #101724;
+  color: #38bdf8;
+}
+
+/* Right-click context menu for Open & Reveal */
+.gugu-ctx-menu {
+  position: fixed;
+  z-index: 9999;
+  background: #0b0f17;
+  border: 1px solid #38bdf8;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.85);
+  padding: 3px;
+  min-width: 170px;
+  font-family: var(--gugu-font-mono);
+  font-size: 10.5px;
+}
+.gugu-ctx-item {
+  padding: 5px 10px;
+  color: #e2e8f0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.gugu-ctx-item:hover {
+  background: rgba(56, 189, 248, 0.18);
+  color: #7dd3fc;
+}
+
+/* ============================================================================
+ * 02. 3-COLUMN SIDEBAR SHRINK VISUAL COMPARISON (320PX / 196PX / 140PX RAIL)
+ * ============================================================================ */
+.gugu-shrink-visualizer {
+  display: grid;
+  grid-template-columns: 1.55fr 1.05fr 66px;
+  gap: 10px;
+  align-items: stretch;
+}
+
+.gugu-shrink-col {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.gugu-shrink-stage {
+  background: #06080c;
+  border: 1px solid #1b2638;
+  padding: 8px 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.gugu-shrink-col:hover .gugu-shrink-stage,
+.gugu-shrink-col.is-active .gugu-shrink-stage {
+  border-color: #38bdf8;
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.15);
+}
+
+.gugu-shrink-caption {
+  font-family: var(--gugu-font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: #64748b;
+}
+.gugu-shrink-col.is-active .gugu-shrink-caption,
+.gugu-shrink-col:hover .gugu-shrink-caption {
+  color: #38bdf8;
+}
+
+/* Compact 196px preview inside visualizer */
+.gugu-shrink-stage[data-preview-tier="196"] .gugu-portrait-wrap {
+  display: none !important;
+}
+.gugu-shrink-stage[data-preview-tier="196"] .gugu-card-body {
+  padding-right: 2px !important;
+}
+.gugu-shrink-stage[data-preview-tier="196"] .gugu-branch-plate {
+  max-width: 100% !important;
+}
+.gugu-shrink-stage[data-preview-tier="196"] .gugu-status-pill .gugu-status-label {
+  display: none !important;
+}
+.gugu-shrink-stage[data-preview-tier="196"] .gugu-cli-plate .gugu-cli-name {
+  display: none !important;
+}
+
+/* 140px Rail preview inside visualizer */
+.gugu-shrink-stage[data-preview-tier="140"] {
+  align-items: center;
+  justify-content: flex-start;
+  padding: 8px 4px;
+}
+.gugu-rail-penguin-box {
+  width: 44px;
+  height: 50px;
+  background: #0b0f17;
+  border-bottom: 2px solid #38bdf8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+/* Soft-wrap support when enabled */
+body[data-gugu-soft-wrap="true"] .monaco-editor .view-lines,
+body[data-gugu-soft-wrap="true"] pre,
+body[data-gugu-soft-wrap="true"] code {
+  white-space: pre-wrap !important;
+  word-break: break-word !important;
+}
+
+/* ============================================================================
+ * INTEGRATED GUGUGAGA OBSIDIAN PIXEL DECK MASTER PAGE LAYOUT
+ * (00 Workspace + 01 Party Cards + 02 Shrink + 03 Pane Deck + 04 Files/Changes)
+ * ============================================================================ */
+body[data-gugu-layout="integrated-deck"] {
+  display: flex !important;
+  flex-direction: column !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  overflow: hidden !important;
+  background: #05070a !important;
+  padding: 6px 8px 8px 8px !important;
+  box-sizing: border-box !important;
+  gap: 6px !important;
+}
+
+.gugu-master-grid {
+  flex: 1 !important;
+  min-height: 0 !important;
+  min-width: 0 !important;
+  width: 100% !important;
+  display: grid !important;
+  grid-template-columns: minmax(0, 58fr) minmax(0, 42fr) !important;
+  gap: 8px !important;
+  overflow: hidden !important;
+}
+
+.gugu-master-left-col {
+  display: grid !important;
+  grid-template-rows: minmax(0, 64fr) minmax(0, 36fr) !important;
+  gap: 8px !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  overflow: hidden !important;
+}
+
+.gugu-master-bottom-row {
+  display: grid !important;
+  grid-template-columns: minmax(0, 46fr) minmax(0, 54fr) !important;
+  gap: 8px !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  overflow: hidden !important;
+}
+
+.gugu-master-right-col {
+  display: grid !important;
+  grid-template-rows: minmax(0, 54fr) minmax(0, 46fr) !important;
+  gap: 8px !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  overflow: hidden !important;
+}
+
+/* Dynamic viewport-scaled #root inside 00 OBSIDIAN WORKSPACE so internal UI never overflows or clips */
+.gugu-workspace-host {
+  flex: 1 !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  position: relative !important;
+  overflow: hidden !important;
+  border: 1px solid #38bdf8 !important;
+  margin: 4px !important;
+  background: #07090d !important;
+  box-shadow: 0 0 14px rgba(56, 189, 248, 0.14) !important;
+}
+
+.gugu-workspace-host > #root {
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  zoom: var(--gugu-root-scale, 0.72);
+  overflow: hidden !important;
+}
+
+.gugu-workspace-host > #root > div {
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+}
+
+/* Responsive scaling for right-column 01 & 02 cards so they fit any window size cleanly */
+.gugu-bento-right-scale {
+  zoom: var(--gugu-right-scale, 1);
+}
+
+/* Hide floating terminal launcher button that overlaps diff / right panels */
+button[aria-label*="floating terminal" i],
+button[aria-label*="浮动终端" i],
+.fixed.bottom-9.right-4,
+.fixed.bottom-4.right-4 {
+  display: none !important;
+}
+
+/* Ensure center main pane and chat composer dynamically shrink/grow with window width */
+[data-native-chat-root],
+.native-chat-pane-shell {
+  min-width: 0 !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+/* Responsive right sidebar width */
+.gugu-right-dock {
+  min-width: 0 !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+/* Corner cyan brackets on outer master deck */
+.gugu-master-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: linear-gradient(180deg, #0b0f17 0%, #080b11 100%);
+  border: 1px solid #1e2d42;
+  padding: 6px 14px;
+  flex-shrink: 0;
+  position: relative;
+  font-family: var(--gugu-font-mono);
+  -webkit-app-region: drag;
+}
+
+.gugu-master-header::before,
+.gugu-master-header::after {
+  content: "";
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-color: #38bdf8;
+  border-style: solid;
+  pointer-events: none;
+}
+.gugu-master-header::before {
+  top: -1px;
+  left: -1px;
+  border-width: 2px 0 0 2px;
+}
+.gugu-master-header::after {
+  top: -1px;
+  right: -1px;
+  border-width: 2px 2px 0 0;
+}
+
+.gugu-master-header .gugu-deck-chips,
+.gugu-master-header button {
+  -webkit-app-region: no-drag;
+}
+
+.gugu-master-grid {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1.56fr) minmax(390px, 1fr);
+  gap: 8px;
+  overflow: hidden;
+}
+
+.gugu-master-left-col {
+  display: grid;
+  grid-template-rows: minmax(0, 1.72fr) minmax(220px, 0.92fr);
+  gap: 8px;
+  min-width: 0;
+  min-height: 0;
+}
+
+.gugu-master-bottom-row {
+  display: grid;
+  grid-template-columns: 0.92fr 1.08fr;
+  gap: 8px;
+  min-width: 0;
+  min-height: 0;
+}
+
+.gugu-master-right-col {
+  display: grid;
+  grid-template-rows: minmax(0, 1.15fr) minmax(0, 0.95fr);
+  gap: 8px;
+  min-width: 0;
+  min-height: 0;
+}
+
+/* Individual Bento Panel Frame (00, 01, 02, 03, 04) */
+.gugu-bento-panel {
+  background: #080b10;
+  border: 1px solid #1b283b;
+  border-top: 2px solid var(--panel-accent, #38bdf8);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  position: relative;
+  font-family: var(--gugu-font-mono);
+}
+
+.gugu-bento-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 5px 10px;
+  background: #0b0f17;
+  border-bottom: 1px solid #162030;
+  flex-shrink: 0;
+}
+
+.gugu-bento-head-left {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.gugu-bento-num {
+  padding: 1px 5px;
+  border: 1px solid var(--panel-accent, #38bdf8);
+  color: var(--panel-accent, #38bdf8);
+  background: rgba(56, 189, 248, 0.08);
+  font-size: 9.5px;
+  font-weight: 800;
+}
+
+.gugu-bento-title {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: #e2e8f0;
+}
+
+.gugu-bento-meta {
+  font-size: 10px;
+  color: #64748b;
+  letter-spacing: 0.04em;
+}
+
+.gugu-bento-body {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* 00 OBSIDIAN WORKSPACE slot hosting live #root */
+.gugu-workspace-host {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  border: 1px solid #38bdf8;
+  margin: 4px;
+  box-shadow: 0 0 16px rgba(56, 189, 248, 0.14);
+}
+
+.gugu-workspace-host > #root {
+  width: 100% !important;
+  height: 100% !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  flex: 1 !important;
+}
+
+/* When user toggles Focus Mode (fullscreen 00 workspace only) */
+body[data-gugu-layout="focus-workspace"] .gugu-master-header,
+body[data-gugu-layout="focus-workspace"] .gugu-master-bottom-row,
+body[data-gugu-layout="focus-workspace"] .gugu-master-right-col,
+body[data-gugu-layout="focus-workspace"] .gugu-bento-00 > .gugu-bento-head {
+  display: none !important;
+}
+body[data-gugu-layout="focus-workspace"] .gugu-master-grid,
+body[data-gugu-layout="focus-workspace"] .gugu-master-left-col {
+  display: flex !important;
+  flex: 1 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+}
+body[data-gugu-layout="focus-workspace"] .gugu-bento-00,
+body[data-gugu-layout="focus-workspace"] .gugu-workspace-host {
+  flex: 1 !important;
+  margin: 0 !important;
+  border: none !important;
+}
+
+.gugu-top-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 22px;
+  padding: 0 8px 0 4px;
+  background: linear-gradient(90deg, rgba(56, 189, 248, 0.2) 0%, rgba(15, 23, 42, 0.9) 100%);
+  border: 1px solid #38bdf8;
+  color: #e0f2fe;
+  font-family: var(--gugu-font-mono);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  margin-left: 6px;
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.2);
+  z-index: 50;
+  -webkit-app-region: no-drag;
+}
+
+.gugu-top-badge:hover {
+  background: rgba(56, 189, 248, 0.3);
+}
+
+.gugu-top-badge img {
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+}
+
+/* Full Interactive GUGUGAGA Deck Showcase Modal (matches reference image 1:1) */
+.gugu-deck-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(4, 6, 10, 0.88);
+  backdrop-filter: blur(4px);
+  z-index: 9990;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+}
+
+.gugu-deck-overlay.is-hidden {
+  display: none !important;
+}
+
+.gugu-deck-board {
+  width: min(1240px, 96vw);
+  max-height: 92vh;
+  background: #07090d;
+  border: 1px solid #38bdf8;
+  box-shadow: 0 0 40px rgba(0, 0, 0, 0.9), 0 0 20px rgba(56, 189, 248, 0.18);
+  display: flex;
+  flex-direction: column;
+  padding: 14px 16px;
+  gap: 12px;
+  overflow-y: auto;
+  position: relative;
+  font-family: var(--gugu-font-mono);
+}
+
+.gugu-deck-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #1b2638;
+  padding-bottom: 10px;
+}
+
+.gugu-deck-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.gugu-deck-avatar {
+  width: 44px;
+  height: 44px;
+  border: 1px solid #38bdf8;
+  background: #0b0f17;
+  padding: 2px;
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.25);
+}
+
+.gugu-deck-title-main {
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #f8fafc;
+}
+
+.gugu-deck-title-sub {
+  font-size: 10.5px;
+  color: #64748b;
+  letter-spacing: 0.06em;
+  margin-top: 2px;
+}
+
+.gugu-deck-chips {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.gugu-deck-chip {
+  padding: 4px 10px;
+  background: #0b0f17;
+  border: 1px solid #1e293b;
+  border-left: 2px solid var(--chip-color, #38bdf8);
+  color: #cbd5e1;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.gugu-deck-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 12px;
+}
+
+.gugu-deck-section {
+  background: #0a0d14;
+  border: 1px solid #1e2d42;
+  border-top: 2px solid var(--sec-accent, #38bdf8);
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.gugu-deck-sec-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #151e2c;
+  padding-bottom: 6px;
+}
+
+.gugu-deck-sec-num {
+  padding: 1px 5px;
+  border: 1px solid var(--sec-accent, #38bdf8);
+  color: var(--sec-accent, #38bdf8);
+  font-size: 10px;
+  font-weight: 700;
+  margin-right: 6px;
+}
+
+.gugu-deck-sec-title {
+  font-size: 11.5px;
+  font-weight: 800;
+  color: #e2e8f0;
+  letter-spacing: 0.06em;
+}
+
+.gugu-deck-sec-meta {
+  font-size: 10px;
+  color: #64748b;
+}
